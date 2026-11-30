@@ -1,0 +1,100 @@
+/var/spool/slurm/d/job39572034/slurm_script: line 14: activate: No such file or directory
+
+CondaError: Run 'conda init' before 'conda activate'
+
+=== PeSTo inference on LIGYSIS ===
+Traceback (most recent call last):
+  File "/home/skrhakv/Projects/seq2pocket/src/pesto/run_pesto_predictions.py", line 20, in <module>
+    import torch as pt
+ModuleNotFoundError: No module named 'torch'
+=== Pocket-level evaluation ===
+[NbConvertApp] Converting notebook src/clustering/atom-pocket-level-evaluation-pesto.ipynb to notebook
+/usr/local/lib/python3.9/site-packages/nbformat/__init__.py:93: MissingIDFieldWarning: Code cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  validate(nb)
+Traceback (most recent call last):
+  File "/usr/local/bin/jupyter-nbconvert", line 8, in <module>
+    sys.exit(main())
+  File "/usr/local/lib/python3.9/site-packages/jupyter_core/application.py", line 283, in launch_instance
+    super().launch_instance(argv=argv, **kwargs)
+  File "/usr/local/lib/python3.9/site-packages/traitlets/config/application.py", line 1075, in launch_instance
+    app.start()
+  File "/usr/local/lib/python3.9/site-packages/nbconvert/nbconvertapp.py", line 420, in start
+    self.convert_notebooks()
+  File "/usr/local/lib/python3.9/site-packages/nbconvert/nbconvertapp.py", line 597, in convert_notebooks
+    self.convert_single_notebook(notebook_filename)
+  File "/usr/local/lib/python3.9/site-packages/nbconvert/nbconvertapp.py", line 563, in convert_single_notebook
+    output, resources = self.export_single_notebook(
+  File "/usr/local/lib/python3.9/site-packages/nbconvert/nbconvertapp.py", line 487, in export_single_notebook
+    output, resources = self.exporter.from_filename(
+  File "/usr/local/lib/python3.9/site-packages/nbconvert/exporters/exporter.py", line 201, in from_filename
+    return self.from_file(f, resources=resources, **kw)
+  File "/usr/local/lib/python3.9/site-packages/nbconvert/exporters/exporter.py", line 220, in from_file
+    return self.from_notebook_node(
+  File "/usr/local/lib/python3.9/site-packages/nbconvert/exporters/notebook.py", line 36, in from_notebook_node
+    nb_copy, resources = super().from_notebook_node(nb, resources, **kw)
+  File "/usr/local/lib/python3.9/site-packages/nbconvert/exporters/exporter.py", line 154, in from_notebook_node
+    nb_copy, resources = self._preprocess(nb_copy, resources)
+  File "/usr/local/lib/python3.9/site-packages/nbconvert/exporters/exporter.py", line 353, in _preprocess
+    nbc, resc = preprocessor(nbc, resc)
+  File "/usr/local/lib/python3.9/site-packages/nbconvert/preprocessors/base.py", line 48, in __call__
+    return self.preprocess(nb, resources)
+  File "/usr/local/lib/python3.9/site-packages/nbconvert/preprocessors/execute.py", line 102, in preprocess
+    self.preprocess_cell(cell, resources, index)
+  File "/usr/local/lib/python3.9/site-packages/nbconvert/preprocessors/execute.py", line 123, in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+  File "/usr/local/lib/python3.9/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+  File "/usr/lib64/python3.9/asyncio/base_events.py", line 647, in run_until_complete
+    return future.result()
+  File "/usr/local/lib/python3.9/site-packages/nbclient/client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "/usr/local/lib/python3.9/site-packages/nbclient/client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+import numpy as np
+import sys
+
+PATH = '/home/skrhakv/Projects/seq2pocket'
+
+sys.path.append(f'{PATH}/src/utils')
+
+import eval_utils
+import cryptoshow_utils
+import clustering_utils
+
+COORDINATES_DIR = f'{PATH}/data/coordinates/ligysis'
+PRECALCULATED_PATH = f'{PATH}/data/predictions/pesto'
+LIGYSIS_ANNOTATION_PATH = f'{PATH}/data/data-extraction/ligysis_for_pocket_level_evaluation.csv'
+DECISION_THRESHOLD = 0.5  # PeSTo default interface threshold
+DCC_HIT_THRESHOLD = 12.0  # Angstrom, Javier et al. Table 4 correctness gate for RRO
+
+# PeSTo output columns
+PESTO_PROTEIN, PESTO_NUCLEIC, PESTO_ION, PESTO_LIGAND, PESTO_LIPID = range(5)
+------------------
+
+
+[0;31m---------------------------------------------------------------------------[0m
+[0;31mModuleNotFoundError[0m                       Traceback (most recent call last)
+Cell [0;32mIn[1], line 8[0m
+[1;32m      4[0m PATH [38;5;241m=[39m [38;5;124m'[39m[38;5;124m/home/skrhakv/Projects/seq2pocket[39m[38;5;124m'[39m
+[1;32m      6[0m sys[38;5;241m.[39mpath[38;5;241m.[39mappend([38;5;124mf[39m[38;5;124m'[39m[38;5;132;01m{[39;00mPATH[38;5;132;01m}[39;00m[38;5;124m/src/utils[39m[38;5;124m'[39m)
+[0;32m----> 8[0m [38;5;28;01mimport[39;00m [38;5;21;01meval_utils[39;00m
+[1;32m      9[0m [38;5;28;01mimport[39;00m [38;5;21;01mcryptoshow_utils[39;00m
+[1;32m     10[0m [38;5;28;01mimport[39;00m [38;5;21;01mclustering_utils[39;00m
+
+File [0;32m~/Projects/seq2pocket/src/utils/eval_utils.py:13[0m
+[1;32m     11[0m sys[38;5;241m.[39mpath[38;5;241m.[39mappend([38;5;124m'[39m[38;5;124m/home/skrhakv/Projects/seq2pocket/src/utils[39m[38;5;124m'[39m)
+[1;32m     12[0m sys[38;5;241m.[39mpath[38;5;241m.[39mappend([38;5;124m'[39m[38;5;124m/home/vit/Projects/cryptoshow-analysis/src/utils[39m[38;5;124m'[39m)
+[0;32m---> 13[0m [38;5;28;01mimport[39;00m [38;5;21;01mcryptoshow_utils[39;00m
+[1;32m     15[0m SMOOTHING_DECISION_THRESHOLD [38;5;241m=[39m [38;5;241m0.4[39m [38;5;66;03m# see src/C-optimize-smoother/classifier-for-cryptoshow.ipynb (https://github.com/skrhakv/cryptic-finetuning)[39;00m
+[1;32m     16[0m DCC_THRESHOLD [38;5;241m=[39m [38;5;241m4.0[39m  [38;5;66;03m# in Angstroms[39;00m
+
+File [0;32m~/Projects/seq2pocket/src/utils/cryptoshow_utils.py:2[0m
+[1;32m      1[0m [38;5;28;01mimport[39;00m [38;5;21;01mnumpy[39;00m [38;5;28;01mas[39;00m [38;5;21;01mnp[39;00m
+[0;32m----> 2[0m [38;5;28;01mfrom[39;00m [38;5;21;01mmultipledispatch[39;00m [38;5;28;01mimport[39;00m dispatch
+[1;32m      4[0m CIF_FILES_PATH [38;5;241m=[39m [38;5;124m'[39m[38;5;124m/home/skrhakv/Projects/seq2pocket/data/cif_files[39m[38;5;124m'[39m
+[1;32m      5[0m [38;5;66;03m# CIF_FILES_PATH = '/home/skrhakv/cryptoshow-analysis/data/cif_files'[39;00m
+
+[0;31mModuleNotFoundError[0m: No module named 'multipledispatch'
+

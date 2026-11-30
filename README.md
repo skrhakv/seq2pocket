@@ -17,11 +17,7 @@
 You can check out the model for cryptic binding site prediction using on this website: [https://cryptoshow.cz/](https://cryptoshow.cz/), the model for general binding site prediction can be accessed here: [https://seq2pocket.projekty.ms.mff.cuni.cz/](https://seq2pocket.projekty.ms.mff.cuni.cz/).
 
 ## Run Locally & Installation
-Refer to the `/tutorial` folder for running the model locally.
-
-To run the scripts, it might be useful to install the packages specified in `requirements.txt`.
-
-To generate SAS points, update your biopython's `SASA.py` with the updated version from this repository (`/SASA.py`).
+There are two options: either running the existing Docker container or installing locally.
 
 ### Docker
 To predict pockets for your own structures without installing anything, use the Docker image:
@@ -53,6 +49,13 @@ docker run --rm --gpus all \
 - Without a GPU, drop `--gpus all` (we recommend using the 650M model version in that case for performance reasons).
 
 See [`docker/README.md`](docker/README.md) for all options and the output format.
+
+### Local installation
+Refer to the `/tutorial` folder for running the model locally.
+
+To run the scripts, it might be useful to install the packages specified in `requirements.txt`.
+
+To generate SAS points, update your biopython's `SASA.py` with the updated version from this repository (`/SASA.py`).
 
 
 ## Framework Components

@@ -1,0 +1,1389 @@
+=== Multi-chain engine on CryptoBench: single / multi / single+multi ===
+Loading tokenizer (facebook/esm2_t36_3B_UR50D) ...
+Loading CBS 3B model: cbs-model.pt ...
+Loading standalone ESM2 backbone for smoother embeddings ...
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  3.28it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  4.57it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  4.31it/s]
+Some weights of EsmModel were not initialized from the model checkpoint at facebook/esm2_t36_3B_UR50D and are newly initialized: ['esm.pooler.dense.bias', 'esm.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Loading smoother: smoother.pt ...
+[single] 7qoq [A] (1/184)
+[single] 8i84 [B] (2/184)
+[single] 5igh [A] (3/184)
+[single] 7w19 [A] (4/184)
+[single] 5uxa [A] (5/184)
+[single] 3h8a [B] (6/184)
+[single] 6isu [A] (7/184)
+[single] 5yhb [A] (8/184)
+[single] 3rwv [A] (9/184)
+[single] 2i3a [D] (10/184)
+[single] 4oqo [B] (11/184)
+[single] 3gdg [B] (12/184)
+[single] 1kx9 [A] (13/184)
+[single] 1kxr [A] (14/184)
+[single] 1ute [A] (15/184)
+[single] 7f4y [B] (16/184)
+[single] 7nlx [A] (17/184)
+[single] 1se8 [A] (18/184)
+[single] 7xgf [E] (19/184)
+[single] 5yj2 [C] (20/184)
+[single] 7e5q [B] (21/184)
+[single] 5e0v [A] (22/184)
+[single] 6jq9 [B] (23/184)
+[single] 7o1i [A] (24/184)
+[single] 3ly8 [A] (25/184)
+[single] 1bzj [A] (26/184)
+[single] 7c63 [A] (27/184)
+[single] 7x0i [B] (28/184)
+[single] 5ysb [B] (29/184)
+[single] 3k01 [A] (30/184)
+[single] 5kcg [B] (31/184)
+[single] 8b9p [A] (32/184)
+[single] 3bjp [A] (33/184)
+[single] 4uc8 [A] (34/184)
+[single] 5b0e [B] (35/184)
+[single] 5yqp [A] (36/184)
+[single] 1nd7 [A] (37/184)
+[single] 4fkm [B] (38/184)
+[single] 2phz [A] (39/184)
+[single] 3mwg [B] (40/184)
+[single] 2vl2 [C] (41/184)
+[single] 6bty [B] (42/184)
+[single] 2fhz [B] (43/184)
+[single] 5caz [A] (44/184)
+[single] 3n4u [A] (45/184)
+[single] 6fc2 [C] (46/184)
+[single] 4hye [A] (47/184)
+[single] 1i7n [A] (48/184)
+[single] 1vsn [A] (49/184)
+[single] 2d05 [A] (50/184)
+[single] 1ksg [B] (51/184)
+[single] 3flg [A] (52/184)
+[single] 3t8b [A] (53/184)
+[single] 4gpi [C] (54/184)
+[single] 4gv9 [A] (55/184)
+[single] 4kmy [A] (56/184)
+[single] 4mwi [A] (57/184)
+[single] 1lbe [B] (58/184)
+[single] 1zm0 [A] (59/184)
+[single] 4dnc [B] (60/184)
+[single] 4ttp [A] (61/184)
+[single] 5i3t [E] (62/184)
+[single] 1arl [A] (63/184)
+[single] 6cqe [B] (64/184)
+[single] 2aka [A] (65/184)
+[single] 3ugk [A] (66/184)
+[single] 6eqj [A] (67/184)
+[single] 1xtc [A] (68/184)
+[single] 8aeq [A] (69/184)
+[single] 2dfp [A] (70/184)
+[single] 5tvi [V] (71/184)
+[single] 2v6m [D] (72/184)
+[single] 2rfj [B] (73/184)
+[single] 7x0g [B] (74/184)
+[single] 6vle [A] (75/184)
+[single] 5acv [B] (76/184)
+[single] 6g6y [A] (77/184)
+[single] 5wbm [B] (78/184)
+[single] 2i3r [A] (79/184)
+[single] 7kay [A] (80/184)
+[single] 7yjc [A] (81/184)
+[single] 1dq2 [A] (82/184)
+[single] 5tc0 [B] (83/184)
+[single] 1pu5 [C] (84/184)
+[single] 4jfr [C] (85/184)
+[single] 9atc [A] (86/184)
+[single] 3v55 [A] (87/184)
+[single] 4bg8 [A] (88/184)
+[single] 2zj7 [A] (89/184)
+[single] 4qvk [B] (90/184)
+[single] 2qbv [A] (91/184)
+[single] 6a98 [C] (92/184)
+[single] 2iyt [A] (93/184)
+[single] 3st6 [C] (94/184)
+[single] 1h13 [A] (95/184)
+[single] 1m5w [D] (96/184)
+[single] 1g59 [A] (97/184)
+[single] 1p4v [A] (98/184)
+[single] 5ey7 [B] (99/184)
+[single] 2pkf [A] (100/184)
+[single] 3idh [A] (101/184)
+[single] 4jax [F] (102/184)
+[single] 3w90 [A] (103/184)
+[single] 2fem [A] (104/184)
+[single] 2w8n [A] (105/184)
+[single] 6o4f [H] (106/184)
+[single] 6f52 [A] (107/184)
+[single] 5hij [A] (108/184)
+[single] 2vqz [F] (109/184)
+[single] 6fgj [B] (110/184)
+[single] 1xgd [A] (111/184)
+[single] 3uyi [A] (112/184)
+[single] 4ikv [A] (113/184)
+[single] 8j11 [X] (114/184)
+[single] 8u3n [A] (115/184)
+[single] 2h7s [A] (116/184)
+[single] 4cmw [B] (117/184)
+[single] 7v8k [B] (118/184)
+[single] 4uum [A] (119/184)
+[single] 1p4o [B] (120/184)
+[single] 4ilg [A] (121/184)
+[single] 8h27 [A] (122/184)
+[single] 1cwq [A] (123/184)
+[single] 5zj4 [D] (124/184)
+[single] 2x47 [A] (125/184)
+[single] 1rtc [A] (126/184)
+[single] 1p9o [A] (127/184)
+[single] 7f2m [B] (128/184)
+[single] 2vyr [A] (129/184)
+[single] 4r0x [A] (130/184)
+[single] 4nzv [B] (131/184)
+[single] 3fzo [A] (132/184)
+[single] 3nx1 [B] (133/184)
+[single] 6tx0 [B] (134/184)
+[single] 3vgm [A] (135/184)
+[single] 8vxu [B] (136/184)
+[single] 2pwz [G] (137/184)
+[single] 5hto [E] (138/184)
+[single] 5sc2 [A] (139/184)
+[single] 1evy [A] (140/184)
+[single] 8bre [B] (141/184)
+[single] 4zoe [B] (142/184)
+[single] 8aqi [B] (143/184)
+[single] 1xjf [A] (144/184)
+[single] 4rvt [B] (145/184)
+[single] 7de1 [A] (146/184)
+[single] 1x2g [C] (147/184)
+[single] 4aem [A] (148/184)
+[single] 7x0f [A] (149/184)
+[single] 6n5j [B] (150/184)
+[single] 7c48 [A] (151/184)
+[single] 1q4k [A] (152/184)
+[single] 1uka [A] (153/184)
+[single] 1xqv [A] (154/184)
+[single] 7qzr [D] (155/184)
+[single] 8ias [B] (156/184)
+[single] 6ksc [A] (157/184)
+[single] 4j4e [F] (158/184)
+[single] 4zm7 [A] (159/184)
+[single] 6du4 [A] (160/184)
+[single] 3f4k [A] (161/184)
+[single] 3a0x [A] (162/184)
+[single] 4amv [B] (163/184)
+[single] 7ndl [B] (164/184)
+[single] 3tpo [A] (165/184)
+[single] 1bk2 [A] (166/184)
+[single] 1rjb [A] (167/184)
+[single] 3pbf [A] (168/184)
+[single] 3wb9 [C] (169/184)
+[single] 5loc [A] (170/184)
+[single] 1k47 [D] (171/184)
+[single] 7nc8 [D] (172/184)
+[single] 6hei [A] (173/184)
+[single] 1e6k [A] (174/184)
+[single] 4p2f [A] (175/184)
+[single] 8onn [E] (176/184)
+[single] 6w10 [A] (177/184)
+[single] 3i8s [B] (178/184)
+[single] 5z18 [C] (179/184)
+[single] 4e1y [A] (180/184)
+[single] 6nei [B] (181/184)
+[single] 2xsa [A] (182/184)
+[single] 5o8b [A] (183/184)
+[single] 3jzg [A] (184/184)
+[multi] 4x19 [M,O,P] (1/38)
+[multi] 1fd4 [G,H] (2/38)
+[multi] 5aon [A,B] (3/38)
+[multi] 1fe6 [A,D] (4/38)
+[multi] 7nbc [AAA,CCC] (5/38)
+[multi] 5wm9 [B,C] (6/38)
+[multi] 3la7 [A,B] (7/38)
+[multi] 3bk9 [E,H] (8/38)
+[multi] 2czd [A,B] (9/38)
+[multi] 3ve9 [A,B] (10/38)
+[multi] 5ujp [A,B] (11/38)
+[multi] 7np0 [A,B] (12/38)
+[multi] 1tmi [A,B] (13/38)
+[multi] 3hrm [A,B] (14/38)
+[multi] 2nt1 [A,B] (15/38)
+[multi] 2xdo [A,C] (16/38)
+[multi] 3b1o [A,B] (17/38)
+[multi] 5h8k [I,J] (18/38)
+[multi] 3kjr [A,B] (19/38)
+[multi] 8gxj [B,C] (20/38)
+[multi] 2idj [A,B] (21/38)
+[multi] 5m7r [A,B] (22/38)
+[multi] 4z0y [B,D,F,H] (23/38)
+[multi] 2zcg [A,B] (24/38)
+[multi] 5n49 [A,B] (25/38)
+[multi] 8hc1 [d,h] (26/38)
+[multi] 3lnz [C,O] (27/38)
+[multi] 1xxo [A,B] (28/38)
+[multi] 8h49 [A,B] (29/38)
+[multi] 6syh [A,B] (30/38)
+[multi] 1g1m [A,B] (31/38)
+[multi] 3pfp [A,B] (32/38)
+[multi] 5dy9 [H,I] (33/38)
+[multi] 4p32 [A,B] (34/38)
+[multi] 2huw [A,B] (35/38)
+[multi] 5gmc [A,B] (36/38)
+[multi] 1r3m [A,B] (37/38)
+[multi] 3x0x [E,G] (38/38)
+
+Publication (single-chain, per-chain clustering): DCC 0.7606 (0.2019) | N+K 0.7559 (0.1972) | N 0.7042 (0.1784) | RRO 0.5180 / 0.5455
+
+set           pockets  DCC<12 (<4)      N+K<12 (<4)      N<12 (<4)        RRO mean / median
+single            213  0.7512 (0.2254)  0.7512 (0.2254)  0.7042 (0.1972)  0.5349 / 0.5578
+multi              53  0.7547 (0.3396)  0.6981 (0.3396)  0.4151 (0.1887)  0.4875 / 0.4458
+single+multi      266  0.7519 (0.2481)  0.7406 (0.2481)  0.6466 (0.1955)  0.5254 / 0.5455
+Exception ignored in: <function ResourceTracker.__del__ at 0x150fc685c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14574f5707c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14e18b4b47c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x150c511fc7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1495fad4c7c0>
+Exception ignored in: <function ResourceTracker.__del__ at 0x14893c3087c0>
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14d8a25207c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1490f9bb47c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14be1f2187c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14d57014c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x153838db87c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14c27501c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x150d9f11c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x153caada07c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x15055891c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x145e05ba47c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14eafc2f07c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14bbca4907c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1539774b47c0>
+Exception ignored in: <function ResourceTracker.__del__ at 0x14718ac387c0>
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x154e7f5307c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14ff8f2107c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x151d603707c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x145e029047c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1481c45287c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x145e38aa47c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x146e0eee47c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1543b2f607c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1518523f47c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x147d3003c7c0>
+Exception ignored in: <function ResourceTracker.__del__ at 0x14b51dc247c0>
+Traceback (most recent call last):
+Exception ignored in: <function ResourceTracker.__del__ at 0x14976ea147c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+ChildProcessError: [Errno 10] No child processes
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1523084087c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x153f9fec87c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14e3784707c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x147ff35d87c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14d73ad487c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14e7fb9207c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1524af9507c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1473ae77c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14e3020787c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x152ad72e07c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14e279c5c7c0>
+Exception ignored in: <function ResourceTracker.__del__ at 0x145bbe3cc7c0>
+Exception ignored in: <function ResourceTracker.__del__ at 0x15328e3087c0>
+Traceback (most recent call last):
+Exception ignored in: <function ResourceTracker.__del__ at 0x14b01febc7c0>
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+ChildProcessError: [Errno 10] No child processes
+ChildProcessError: [Errno 10] No child processes
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14a5bd1c07c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14b0ea95c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x148da99c47c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x152b3e3f07c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x153fe0f0c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14ea1347c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14b8159f87c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x152f3aaa47c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14c0a00147c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1492fedfc7c0>
+Exception ignored in: <function ResourceTracker.__del__ at 0x14dd04ba47c0>
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+ChildProcessError: [Errno 10] No child processes
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x149d0c2587c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14d934c547c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1503529647c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x146a3a3a07c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14b210e587c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14cc534b47c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+Exception ignored in: <function ResourceTracker.__del__ at 0x14804f3d07c0>
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+ChildProcessError: [Errno 10] No child processes
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1553497347c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14e0a4f947c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1493851347c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14c3a1f107c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+Exception ignored in: <function ResourceTracker.__del__ at 0x152ef634c7c0>
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+ChildProcessError: [Errno 10] No child processes
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14ea20d587c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x151fa2e007c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14d78a0607c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14d8484687c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x152d9b0647c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1552c72147c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14eeeab307c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1458bdf3c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x154a11b947c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1461a3d447c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x148a51f3c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14efd2b247c0>
+Exception ignored in: <function ResourceTracker.__del__ at 0x151483f6c7c0>
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1470d4ef47c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1495ced547c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14c2218047c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14fd729307c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14e0706d87c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14e5b91f87c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14d7346847c0>
+Exception ignored in: <function ResourceTracker.__del__ at 0x14b47b67c7c0>
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1523eae507c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x151c334f07c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+Exception ignored in: <function ResourceTracker.__del__ at 0x14d3acfc47c0>
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+ChildProcessError: [Errno 10] No child processes
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14ca319847c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1535508b87c0>
+Exception ignored in: <function ResourceTracker.__del__ at 0x1536c630c7c0>
+Traceback (most recent call last):
+Traceback (most recent call last):
+Exception ignored in: <function ResourceTracker.__del__ at 0x14983bf187c0>
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+ChildProcessError: [Errno 10] No child processes
+ChildProcessError: [Errno 10] No child processes
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1534a91447c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14906eabc7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x153edab1c7c0>
+Exception ignored in: <function ResourceTracker.__del__ at 0x14633b9bc7c0>
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1460ef1747c0>
+Exception ignored in: <function ResourceTracker.__del__ at 0x14b0778b87c0>
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x15425273c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1464cc2407c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1491aeca87c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14c226d647c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1455d8dfc7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x154900f087c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x145edde407c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x148c422387c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1462d09fc7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x147e347d87c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+Exception ignored in: <function ResourceTracker.__del__ at 0x14c12d4507c0>
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+ChildProcessError: [Errno 10] No child processes
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14b87ebcc7c0>
+Exception ignored in: <function ResourceTracker.__del__ at 0x149a573307c0>
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14d1333047c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1537d6a607c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1522c4ef47c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14778864c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1462f286c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14f058ee87c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1548e72cc7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x15205f1f87c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14a0186987c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x154c5afbc7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14c6549807c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14d5e09d47c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14f383eac7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x146dfe8e07c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14be3f4c07c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x150ccd2a87c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1544b8d287c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14926c0407c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1513634247c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x15259b7487c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x145d5ef787c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1475324447c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14ece80007c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14c97afec7c0>
+Traceback (most recent call last):
+Exception ignored in: <function ResourceTracker.__del__ at 0x145703a987c0>
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x147c4d6447c0>
+Exception ignored in: <function ResourceTracker.__del__ at 0x1535c034c7c0>
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+ChildProcessError: [Errno 10] No child processes
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1499b76dc7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+Exception ignored in: <function ResourceTracker.__del__ at 0x1499b0b887c0>
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+ChildProcessError: [Errno 10] No child processes
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1512038b47c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x153b767647c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1475b3f307c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14b8e33007c0>
+Traceback (most recent call last):
+Exception ignored in: <function ResourceTracker.__del__ at 0x14d4d31647c0>
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+Exception ignored in: <function ResourceTracker.__del__ at 0x1475dfc147c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+ChildProcessError: [Errno 10] No child processes
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x148b3673c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1553a008c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14b0fe97c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x149360ab07c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1466674487c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14a53bf547c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x155533a7c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1510c1cb87c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14c8de6bc7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1486e3e007c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+Exception ignored in: <function ResourceTracker.__del__ at 0x14558b9687c0>
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+ChildProcessError: [Errno 10] No child processes
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14642c9a47c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1530aa9fc7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14ce31c5c7c0>
+Exception ignored in: <function ResourceTracker.__del__ at 0x152c88cb07c0>
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14afefc7c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x148c2275c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x146ce62447c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14a3358a47c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x15337cb947c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x149fb7d687c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x148725d4c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+Exception ignored in: <function ResourceTracker.__del__ at 0x154fd61487c0>
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+Traceback (most recent call last):
+ChildProcessError: [Errno 10] No child processes
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x145c495287c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14c20c3907c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x150c7f4007c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x148dce2f87c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14563d8a07c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14f328f787c0>
+Exception ignored in: <function ResourceTracker.__del__ at 0x14df4a9cc7c0>
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+ChildProcessError: [Errno 10] No child processes
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14f7f5d807c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1501eb34c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+Exception ignored in: <function ResourceTracker.__del__ at 0x14af74f487c0>
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+ChildProcessError: [Errno 10] No child processes
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1470452e87c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x14de6efd47c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x15202e5647c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1542fae087c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1541b65e47c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x150e437987c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x1539bf7107c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes
+Exception ignored in: <function ResourceTracker.__del__ at 0x15328b59c7c0>
+Traceback (most recent call last):
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 77, in __del__
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 86, in _stop
+  File "/work/skrhakv/miniconda3/envs/cryptic-nn/lib/python3.12/multiprocessing/resource_tracker.py", line 111, in _stop_locked
+ChildProcessError: [Errno 10] No child processes

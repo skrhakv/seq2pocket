@@ -57,6 +57,9 @@ To run the scripts, it might be useful to install the packages specified in `req
 
 To generate SAS points, update your biopython's `SASA.py` with the updated version from this repository (`/SASA.py`).
 
+## Evaluation
+After the publication, we have continued to improve the pipeline. The publication evaluated only the single-chain subset of CryptoBench. Seq2Pocket now clusters the SAS points of all predicted chains together, so a pocket can span multiple chains. We re-ran the evaluation on the full CryptoBench test set, including multi-chain pockets: see the multi-chain evaluation: [multi-chain evaluation](src/clustering/multichain-evaluation/README.md).
+
 
 ## Framework Components
 The **Seq2Pocket** workflow is divided into three main stages:

@@ -38,15 +38,10 @@ SEQUENCE_MAX_LENGTH          = MAX_LENGTH - 2      # room for [CLS]/[SEP]
 DECISION_THRESHOLD           = 0.7                 # GBS/CBS positive cutoff
 SMOOTHING_DECISION_THRESHOLD = 0.4                 # smoother positive cutoff
 POSITIVE_DIST_THR            = 15                  # smoother neighbourhood (Å)
-CLUSTER_BANDWIDTH            = 10.0                # MeanShift bandwidth (Å)
+CLUSTER_BANDWIDTH            = 9.0                 # MeanShift bandwidth (Å)
+SMOOTHER_SEED                = 32                  # torch seed for smoother dropout (publication)
 POINTS_DENSITY_PER_ATOM      = 50                  # SASA points per atom
 PROBE_RADIUS                 = 1.6                 # SASA probe radius (Å)
-
-_STANDARD_RESIDUES = {
-    'ALA', 'ARG', 'ASN', 'ASP', 'CYS', 'GLN', 'GLU', 'GLY', 'HIS', 'ILE',
-    'LEU', 'LYS', 'MET', 'PHE', 'PRO', 'SER', 'THR', 'TRP', 'TYR', 'VAL',
-    'ASH', 'GLH', 'HIE', 'HID', 'HIP', 'LYN', 'CYX', 'CYM', 'TYM',
-}
 
 
 class CryptoBenchClassifier(nn.Module):
@@ -139,10 +134,12 @@ def parse_chain(pdb_path: Path, chain_id: str):
         available = ', '.join(c.id for c in model.get_chains())
         raise ValueError(f"chain '{chain_id}' not found (available: {available})")
 
+    # Every residue with a carbon CA atom, HETATM ones (e.g. MSE) included -- the
+    # same residue list as the training/evaluation data (biotite CA atoms, element C).
     res_ids, icodes, seq, coords = [], [], [], []
     for residue in model[chain_id].get_residues():
-        het, seqnum, icode = residue.get_id()
-        if het.strip() or 'CA' not in residue:      # skip HETATM/water and gaps
+        _, seqnum, icode = residue.get_id()
+        if 'CA' not in residue or residue['CA'].element != 'C':
             continue
         res_ids.append(seqnum)
         icodes.append(icode.strip())
@@ -253,54 +250,79 @@ def smooth_predictions(probabilities, embedding, distance_matrix, smoother, devi
 
 
 # SASA surface MeanShift clustering — self-contained port of get_protein_surface_points
-# + cluster_atoms_by_surface (src/utils/clustering_utils.py) working on a parsed chain.
-def _surface_points_for_chain(chain, predicted_binding_sites: set):
+# + cluster_atoms_by_surface (src/utils/clustering_utils.py), generalised to several
+# chains: SAS points are computed on all selected chains together and residues are
+# keyed by (chain, seqnum, icode), so one pocket may span more than one chain.
+def _surface_points_for_chains(model, chain_ids, predicted_binding_sites: set):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import Bio.PDB.SASA
     import SASA as _custom_sasa
     Bio.PDB.SASA.ShrakeRupley = _custom_sasa.ShrakeRupley   # sets atom.sasa_points
 
-    # Drop non-standard residues in place (chain is a throwaway re-parse).
-    for residue in list(chain):
-        het, _, _ = residue.get_id()
-        if het.strip() or residue.get_resname() not in _STANDARD_RESIDUES:
-            chain.detach_child(residue.get_id())
+    # Keep only the selected chains and their residues with a carbon CA atom, in
+    # place (model is a throwaway re-parse) -- the residues parse_chain() predicts,
+    # so modified residues such as MSE can end up in a pocket.
+    for chain in list(model):
+        if chain.id not in chain_ids:
+            model.detach_child(chain.id)
+            continue
+        for residue in list(chain):
+            if 'CA' not in residue or residue['CA'].element != 'C':
+                chain.detach_child(residue.get_id())
     _custom_sasa.ShrakeRupley(n_points=POINTS_DENSITY_PER_ATOM,
-                              probe_radius=PROBE_RADIUS).compute(chain, level='A')
+                              probe_radius=PROBE_RADIUS).compute(model, level='A')
 
-    surface_points, map_point_to_atom, map_atoms_to_residue_id = [], [], {}
-    for residue in chain.get_residues():
-        residue_id = residue.get_id()[1]
-        if residue_id not in predicted_binding_sites:
+    # Atoms get a running index: serial numbers are not guaranteed unique across chains.
+    surface_points, map_point_to_atom = [], []
+    map_atom_to_residue, atom_coords = {}, {}
+    for residue in model.get_residues():
+        _, seqnum, icode = residue.get_id()
+        key = (residue.get_parent().id, seqnum, icode.strip())
+        if key not in predicted_binding_sites:
             continue
         representative = residue['CA'] if 'CA' in residue else next(residue.get_atoms())
         n_points = 0
         for atom in residue.get_atoms():
-            atom_id = atom.get_serial_number()
+            atom_id = len(atom_coords)
             n_points += len(atom.sasa_points)
             surface_points.append(atom.sasa_points)
             map_point_to_atom.extend([atom_id] * len(atom.sasa_points))
-            map_atoms_to_residue_id[atom_id] = residue_id
+            map_atom_to_residue[atom_id] = key
+            atom_coords[atom_id] = atom.get_vector().get_array()
         if n_points == 0:                           # fully buried: fall back to CA
-            rep_id = representative.get_serial_number()
-            surface_points.append(representative.get_vector().get_array().reshape(1, -1))
+            rep_id = len(atom_coords)
+            rep_coord = representative.get_vector().get_array()
+            surface_points.append(rep_coord.reshape(1, -1))
             map_point_to_atom.append(rep_id)
-            map_atoms_to_residue_id[rep_id] = residue_id
+            map_atom_to_residue[rep_id] = key
+            atom_coords[rep_id] = rep_coord
 
     if not surface_points:
-        return np.empty((0, 3)), np.array([]), {}
-    return np.vstack(surface_points), np.array(map_point_to_atom), map_atoms_to_residue_id
+        return np.empty((0, 3)), np.array([]), {}, {}
+    return (np.vstack(surface_points), np.array(map_point_to_atom),
+            map_atom_to_residue, atom_coords)
 
 
-def cluster_binding_residues_sasa(chain, binding_auth_ids, probs_by_resnum,
+def cluster_binding_residues_sasa(pdb_path, chain_ids, probs_by_key,
                                   eps=CLUSTER_BANDWIDTH):
+    """Cluster the predicted residues of all `chain_ids` together.
+
+    probs_by_key maps (chain, seqnum, icode) of every predicted binding residue to
+    its probability. Returns one dict per MeanShift cluster, indexed by cluster label:
+    {'residues': [key, ...],
+     'atom_score': sum of squared residue probabilities over the cluster's atoms
+                   (scoring of src/utils/clustering_utils.py, used in the publication),
+     'atom_center': mean coordinate of the atoms voting for this cluster}.
+    A cluster can end up with no residues if all of them voted for other clusters.
+    Returns None if none of the predicted residues has an atom."""
     from sklearn.cluster import MeanShift
     from collections import Counter
 
-    all_points, map_point_to_atom, map_atoms_to_residue_id = \
-        _surface_points_for_chain(chain, set(binding_auth_ids))
+    model = _get_parser(pdb_path).get_structure('prot', str(pdb_path))[0]
+    all_points, map_point_to_atom, map_atom_to_residue, atom_coords = \
+        _surface_points_for_chains(model, set(chain_ids), set(probs_by_key))
     if all_points.shape[0] == 0:
-        return None, None
+        return None
 
     point_labels = MeanShift(bandwidth=eps, bin_seeding=True, n_jobs=-1) \
         .fit(all_points).labels_
@@ -311,18 +333,21 @@ def cluster_binding_residues_sasa(chain, binding_auth_ids, probs_by_resnum,
         atom_labels[atom_id] = Counter(point_labels[idx]).most_common(1)[0][0]
 
     residue_votes = defaultdict(lambda: defaultdict(int))
+    cluster_atoms = defaultdict(list)
+    atom_scores = defaultdict(float)
     for atom_id, label in atom_labels.items():
-        residue_votes[map_atoms_to_residue_id[atom_id]][label] += 1
+        residue_votes[map_atom_to_residue[atom_id]][label] += 1
+        cluster_atoms[label].append(atom_coords[atom_id])
+        atom_scores[label] += probs_by_key[map_atom_to_residue[atom_id]] ** 2
 
     cluster_residues = defaultdict(list)
-    for resnum, votes in residue_votes.items():
-        cluster_residues[max(votes, key=votes.get)].append(resnum)
+    for key, votes in residue_votes.items():
+        cluster_residues[max(votes, key=votes.get)].append(key)
 
-    n_clusters = max(atom_labels.values()) + 1
-    cluster_scores = [
-        sum(probs_by_resnum.get(r, 0.0) ** 2 for r in cluster_residues.get(i, []))
-        for i in range(n_clusters)]
-    return dict(cluster_residues), cluster_scores
+    return [{'residues':    cluster_residues.get(label, []),
+             'atom_score':  atom_scores[label],
+             'atom_center': np.mean(cluster_atoms[label], axis=0)}
+            for label in range(max(atom_labels.values()) + 1)]
 
 
 def get_model_path(filename, models_dir: Path) -> Path:
@@ -364,13 +389,17 @@ def load_models(task, size, models_dir: Path, device, use_smoother: bool):
         smoother = _to_device(
             torch.load(get_model_path(spec['smoother'], models_dir),
                        weights_only=False, map_location='cpu'), device)
+        # Dropout stays active at inference, as in the published evaluation
+        # (the smoother was saved and evaluated in training mode); see SMOOTHER_SEED.
+        smoother.train()
 
     return tokenizer, gbs_model, esm_standalone, smoother
 
 
-def predict_structure(pdb_path, chain_id, label_map, tokenizer, gbs_model,
-                      esm_standalone, smoother, device, use_smoother) -> dict:
-    """Run the pipeline on one chain -> {ranked_pockets: [...]}."""
+def predict_chain(pdb_path, chain_id, tokenizer, gbs_model, esm_standalone,
+                  smoother, device, use_smoother) -> dict:
+    """Residue-level prediction (+ smoothing) for one chain. Smoothing only looks
+    at residues of the same chain, as the smoother was trained on single chains."""
     res_ids, icodes, sequence, coords = parse_chain(pdb_path, chain_id)
 
     probs = compute_prediction(sequence, gbs_model, tokenizer, device)
@@ -381,49 +410,89 @@ def predict_structure(pdb_path, chain_id, label_map, tokenizer, gbs_model,
     else:
         preds = (probs > DECISION_THRESHOLD).astype(float)
 
-    binding_indices  = [i for i, v in enumerate(preds) if v == 1.0]
-    binding_auth_ids = [res_ids[i] for i in binding_indices]
-    probs_by_resnum  = {res_ids[i]: float(probs[i]) for i in binding_indices}
+    return {'chain_id': chain_id, 'res_ids': res_ids, 'icodes': icodes,
+            'coords': coords, 'probabilities': probs, 'predictions': preds}
 
-    # Per auth-seqnum identity (auth/label tuples) + CA coord for pocket centres.
-    res_info = {}
-    for seqnum, icode, ca in zip(res_ids, icodes, coords):
-        lab = label_map.get((chain_id, seqnum, icode)) if label_map else None
-        label_chain, label_seq = lab if lab else (chain_id, seqnum)
-        res_info[seqnum] = {
-            'auth':  [chain_id, seqnum, icode],
-            'label': [label_chain, label_seq, icode],
-            'ca':    ca,
-        }
 
-    ranked_pockets = []
-    if binding_auth_ids:
-        chain = _get_parser(pdb_path).get_structure('prot', str(pdb_path))[0][chain_id]
+def cluster_chain_predictions(pdb_path, chain_predictions):
+    """Cluster the binding residues of all predicted chains together.
+
+    chain_predictions is a list of predict_chain() outputs. Returns the clusters of
+    cluster_binding_residues_sasa() sorted by atom_score (best first, as in the
+    publication), [] if no residue is predicted as binding, or None if the
+    clustering has no atoms to work with."""
+    probs_by_key = {}
+    for pred in chain_predictions:
+        for i in np.where(pred['predictions'] == 1.0)[0]:
+            key = (pred['chain_id'], pred['res_ids'][i], pred['icodes'][i])
+            probs_by_key[key] = float(pred['probabilities'][i])
+    if not probs_by_key:
+        return []
+
+    clusters = cluster_binding_residues_sasa(
+        pdb_path, [pred['chain_id'] for pred in chain_predictions], probs_by_key)
+    if clusters is None:
+        return None
+    return sorted(clusters, key=lambda c: c['atom_score'], reverse=True)
+
+
+def predict_structure(pdb_path, chain_ids, label_map, tokenizer, gbs_model,
+                      esm_standalone, smoother, device, use_smoother,
+                      log_prefix='') -> dict:
+    """Run the pipeline on the given chains of one structure -> {ranked_pockets: [...]}.
+
+    Every chain is predicted (and smoothed) separately, then the binding residues of
+    all chains are clustered together, so a pocket may span several chains."""
+    chain_predictions = []
+    for chain_id in chain_ids:
         try:
-            cluster_residues, cluster_scores = cluster_binding_residues_sasa(
-                chain, binding_auth_ids, probs_by_resnum)
+            chain_predictions.append(predict_chain(
+                pdb_path, chain_id, tokenizer, gbs_model, esm_standalone,
+                smoother, device, use_smoother))
         except Exception as e:
-            print(f'WARN clustering {pdb_path.name}: {e}', flush=True)
-            cluster_residues = None
-        if not cluster_residues:                    # fallback: one pocket
-            cluster_residues = {0: binding_auth_ids}
-            cluster_scores   = [sum(probs_by_resnum[r] ** 2 for r in binding_auth_ids)]
+            print(f'{log_prefix}WARN {pdb_path.name} [{chain_id}]: {e}', flush=True)
 
-        ranked = sorted(zip(cluster_residues.values(), cluster_scores),
-                        key=lambda x: x[1], reverse=True)
-        for rank, (resnums, _score) in enumerate(ranked, 1):
-            pocket_res = sorted(r for r in resnums if r in res_info)
-            cas = np.array([res_info[r]['ca'] for r in pocket_res])
-            center = cas.mean(axis=0)
-            ranked_pockets.append({
-                'rank': rank,
-                'auth_residues':  [res_info[r]['auth']  for r in pocket_res],
-                'label_residues': [res_info[r]['label'] for r in pocket_res],
-                'probability': float(np.mean([probs_by_resnum.get(r, 0.0)
-                                              for r in pocket_res])),
-                'center': {'x': float(center[0]), 'y': float(center[1]),
-                           'z': float(center[2])},
-            })
+    # Per residue identity (auth/label tuples), CA coord and probability.
+    res_info = {}
+    for pred in chain_predictions:
+        chain_id = pred['chain_id']
+        for seqnum, icode, ca, prob in zip(pred['res_ids'], pred['icodes'],
+                                           pred['coords'], pred['probabilities']):
+            lab = label_map.get((chain_id, seqnum, icode)) if label_map else None
+            label_chain, label_seq = lab if lab else (chain_id, seqnum)
+            res_info[(chain_id, seqnum, icode)] = {
+                'auth':  [chain_id, seqnum, icode],
+                'label': [label_chain, label_seq, icode],
+                'ca':    ca,
+                'prob':  float(prob),
+            }
+
+    try:
+        clusters = cluster_chain_predictions(pdb_path, chain_predictions)
+    except Exception as e:
+        print(f'{log_prefix}WARN clustering {pdb_path.name}: {e}', flush=True)
+        clusters = None
+    if clusters is None:                            # fallback: one pocket
+        binding = [(pred['chain_id'], pred['res_ids'][i], pred['icodes'][i])
+                   for pred in chain_predictions
+                   for i in np.where(pred['predictions'] == 1.0)[0]]
+        pockets = [binding] if binding else []
+    else:
+        pockets = [c['residues'] for c in clusters if c['residues']]
+
+    order = {key: i for i, key in enumerate(res_info)}   # chain order, then sequence order
+    ranked_pockets = []
+    for rank, keys in enumerate(pockets, 1):
+        pocket_res = sorted((k for k in keys if k in res_info), key=order.get)
+        center = np.array([res_info[k]['ca'] for k in pocket_res]).mean(axis=0)
+        ranked_pockets.append({
+            'rank': rank,
+            'auth_residues':  [res_info[k]['auth']  for k in pocket_res],
+            'label_residues': [res_info[k]['label'] for k in pocket_res],
+            'probability': float(np.mean([res_info[k]['prob'] for k in pocket_res])),
+            'center': {'x': float(center[0]), 'y': float(center[1]),
+                       'z': float(center[2])},
+        })
 
     return {'ranked_pockets': ranked_pockets}
 
@@ -432,7 +501,8 @@ def read_batch(batch_file) -> list:
     """Parse the batch manifest into structure paths (one path per line).
 
     '#' comments and blank lines are ignored. A single protein is just a
-    one-line file. Every protein chain in each structure is predicted.
+    one-line file. Every protein chain in each structure is predicted, and the
+    predicted residues of all chains are clustered together.
     """
     paths = []
     for line in Path(batch_file).read_text().splitlines():
@@ -488,19 +558,20 @@ def run(args) -> dict:
             print(f'[{i}/{len(inputs)}] WARN {pdb_path.name}: {e}', flush=True)
             continue
 
-        predictions = []
-        for chain in chains:
-            try:
-                pred = predict_structure(pdb_path, chain, label_map, tokenizer,
-                                         gbs_model, esm_standalone, smoother,
-                                         device, use_smoother)
-            except Exception as e:
-                print(f'[{i}/{len(inputs)}] WARN {pdb_path.name} [{chain}]: {e}',
-                      flush=True)
-                continue
-            print(f'[{i}/{len(inputs)}] {pdb_path.stem} [{chain}]: '
-                  f'{len(pred["ranked_pockets"])} pocket(s).', flush=True)
-            predictions.append(pred)
+        # Re-seed per structure: smoother dropout is random, so this makes each
+        # structure's prediction reproducible and independent of the batch order.
+        torch.manual_seed(SMOOTHER_SEED)
+        try:
+            pred = predict_structure(pdb_path, chains, label_map, tokenizer,
+                                     gbs_model, esm_standalone, smoother,
+                                     device, use_smoother,
+                                     log_prefix=f'[{i}/{len(inputs)}] ')
+        except Exception as e:
+            print(f'[{i}/{len(inputs)}] WARN {pdb_path.name}: {e}', flush=True)
+            continue
+        print(f'[{i}/{len(inputs)}] {pdb_path.stem} [{",".join(chains)}]: '
+              f'{len(pred["ranked_pockets"])} pocket(s).', flush=True)
+        predictions = [pred]
 
         result = {
             'format': FORMAT_VERSION,

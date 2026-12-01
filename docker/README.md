@@ -11,8 +11,9 @@ pockets as JSON.
 | `--no-smooth` | flag        | off   | Skip embedding-supported smoothing |
 | `-o`       | directory      | `.` | Output dir; one `<structure_id>.json` per structure |
 
-Pipeline: GBS/CBS prediction → embedding-supported smoothing → SASA MeanShift
-clustering.
+Pipeline: GBS/CBS prediction → embedding-supported smoothing (both per chain) →
+SASA MeanShift clustering over the predicted residues of all protein chains
+together, so a pocket may span several chains.
 
 ## Build
 
@@ -64,7 +65,9 @@ podman run --rm -it --entrypoint bash -v seq2pocket-models:/models \
 ## Output
 
 One JSON file per structure, written to `-o` as `<structure_id>.json`. Residues
-are `[chain, seqnum, insertion_code]` tuples.
+are `[chain, seqnum, insertion_code]` tuples. `predictions` holds a single entry
+covering all chains of the structure; a pocket's residues may come from more
+than one chain.
 
 
 ```json
@@ -77,7 +80,7 @@ are `[chain, seqnum, insertion_code]` tuples.
     "pdb_model_number": 1,
     "parameters": { "task": "gbs", "model_size": "3B",  "model_file": "gbs-model.pt",
                     "smoothing": true, "device": "cuda",
-                    "decision_threshold": 0.7, "cluster_bandwidth": 10.0 }
+                    "decision_threshold": 0.7, "cluster_bandwidth": 9.0 }
   },
   "predictions": [
     {

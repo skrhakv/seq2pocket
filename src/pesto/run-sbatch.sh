@@ -20,11 +20,12 @@ conda activate cryptic-nn
 cd /home/skrhakv/Projects/seq2pocket
 
 echo "=== PeSTo inference on LIGYSIS ==="
-# writes data/predictions/pesto/{pdb_id}{chain_id}.npy; already existing files are skipped
+# writes data/predictions/pesto/{pdb_id}{chain_id}.npy; already existing files are skipped, so with
+# all predictions in place this step takes seconds and the job only runs the evaluation
 # (add --overwrite to recompute all chains)
 python3 src/pesto/run_pesto_predictions.py
 
 echo "=== Pocket-level evaluation ==="
 jupyter nbconvert --to notebook --execute --inplace \
     --ExecutePreprocessor.timeout=-1 \
-    src/clustering/atom-pocket-level-evaluation-pesto.ipynb
+    src/pesto/atom-pocket-level-evaluation-pesto.ipynb

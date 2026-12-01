@@ -1,7 +1,7 @@
 """
 Run PeSTo (Krapp et al., Nat. Commun. 2023, https://github.com/LBM-EPFL/PeSTo) on the LIGYSIS
 test chains and store per-residue interface probabilities, so that they can be plugged into the
-same pocket-level evaluation as seq2pocket (src/clustering/atom-pocket-level-evaluation-pesto.ipynb).
+same pocket-level evaluation as seq2pocket (src/pesto/atom-pocket-level-evaluation-pesto.ipynb).
 
 Output: {OUTPUT_DIR}/{pdb_id}{chain_id}.npy with shape (L, 5), where L is the number of residues
 in the seq2pocket "mmCIF numbering" (CA atoms of the chain, author fields, model 1 - the same

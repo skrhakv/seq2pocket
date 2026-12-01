@@ -74,14 +74,34 @@ def extract_topology_chunked(X, num_nn, chunk_size=4096):
     return pt.cat(ids, dim=0)
 
 
-def load_chain(pdb_id, chain_id):
+def load_atoms(pdb_id):
+    """
+    Load model 1 with author fields, plus a mask of polymer atoms. Non-polymer residues (ligands,
+    including free amino acids such as GLY 901 in 1q7l) are listed in pdbx_nonpoly_scheme.
+    """
+    cif_file = pdbx.CIFFile.read(f'{CIF_FILES}/{pdb_id}.cif')
+    atoms = get_structure(cif_file, model=1, use_author_fields=True)
+
+    non_polymer_residues = set()
+    if 'pdbx_nonpoly_scheme' in cif_file.block:
+        scheme = cif_file.block['pdbx_nonpoly_scheme']
+        for chain, residue_number, ins_code in zip(scheme['pdb_strand_id'].as_array(),
+                                                   scheme['pdb_seq_num'].as_array(),
+                                                   scheme['pdb_ins_code'].as_array()):
+            non_polymer_residues.add((chain, int(residue_number), '' if ins_code in ('.', '?') else ins_code))
+
+    is_polymer = np.array([(c, r, i) not in non_polymer_residues
+                           for c, r, i in zip(atoms.chain_id, atoms.res_id.tolist(), atoms.ins_code)])
+    return atoms, is_polymer
+
+
+def load_chain(atoms, is_polymer, chain_id):
     """
     Load the protein chain as a PeSTo structure dictionary (same format as PeSTo's read_pdb).
     Returns the structure and the (auth residue number, insertion code) of every atom.
     """
-    cif_file = pdbx.CIFFile.read(f'{CIF_FILES}/{pdb_id}.cif')
-    atoms = get_structure(cif_file, model=1, use_author_fields=True)
     atoms = atoms[(atoms.chain_id == chain_id)
+                  & is_polymer
                   & struc.filter_amino_acids(atoms)
                   & (atoms.element != 'H') & (atoms.element != 'D')]
 
@@ -100,13 +120,18 @@ def load_chain(pdb_id, chain_id):
     return structure, residue_keys
 
 
-def get_mmcif_residue_keys(pdb_id, chain_id):
-    # the residue indexing used in the seq2pocket evaluation (see cryptoshow_utils.get_coordinates)
-    cif_file = pdbx.CIFFile.read(f'{CIF_FILES}/{pdb_id}.cif')
-    protein = get_structure(cif_file, model=1, use_author_fields=True)
-    protein = protein[(protein.atom_name == 'CA')
-                      & (protein.element == 'C')
-                      & (protein.chain_id == chain_id)]
+def get_mmcif_residue_keys(atoms, is_polymer, chain_id):
+    """
+    The residue indexing used in the seq2pocket evaluation (see cryptoshow_utils.get_coordinates),
+    restricted to polymer residues as in data/coordinates/ligysis. The non-polymer CA residues
+    dropped here must come after the polymer ones, otherwise the indexing would be shifted.
+    """
+    ca_mask = (atoms.atom_name == 'CA') & (atoms.element == 'C') & (atoms.chain_id == chain_id)
+    ca_is_polymer = is_polymer[ca_mask]
+    number_of_polymer_residues = int(np.sum(ca_is_polymer))
+    assert np.all(ca_is_polymer[:number_of_polymer_residues]), 'non-polymer CA residue inside the polymer chain'
+
+    protein = atoms[ca_mask][:number_of_polymer_residues]
     keys = list(zip(protein.res_id.tolist(), protein.ins_code.tolist()))
     sequence = ''.join(cryptoshow_utils.three_to_one(r) for r in protein.res_name)
     return keys, sequence
@@ -158,7 +183,8 @@ def main():
         print(f'Processing {protein_id} ({i+1}/{len(protein_ids)})...', flush=True)
 
         try:
-            structure, atom_residue_keys = load_chain(pdb_id, chain_id)
+            atoms, is_polymer = load_atoms(pdb_id)
+            structure, atom_residue_keys = load_chain(atoms, is_polymer, chain_id)
             p = predict(model, structure, device)
 
             # clean_structure renumbers residues 1..n in order of appearance, so the i-th row of p
@@ -167,7 +193,7 @@ def main():
             assert len(pesto_residue_keys) == p.shape[0], f'{len(pesto_residue_keys)} residues vs {p.shape[0]} predictions'
             pesto_scores = dict(zip(pesto_residue_keys, p))
 
-            mmcif_keys, sequence = get_mmcif_residue_keys(pdb_id, chain_id)
+            mmcif_keys, sequence = get_mmcif_residue_keys(atoms, is_polymer, chain_id)
             probabilities = np.zeros((len(mmcif_keys), p.shape[1]), dtype=np.float32)
             missing = 0
             for j, key in enumerate(mmcif_keys):
@@ -189,6 +215,9 @@ def main():
             failed.append(protein_id)
 
     print(f'Done. Failed: {len(failed)} {failed}')
+    if len(failed) > 0:
+        # do not start the (long) evaluation with missing predictions
+        sys.exit(1)
 
 
 if __name__ == '__main__':

@@ -21,6 +21,7 @@ cd /home/skrhakv/Projects/seq2pocket
 
 echo "=== PeSTo inference on LIGYSIS ==="
 # writes data/predictions/pesto/{pdb_id}{chain_id}.npy; already existing files are skipped
+# (add --overwrite to recompute all chains)
 python3 src/pesto/run_pesto_predictions.py
 
 echo "=== Pocket-level evaluation ==="
